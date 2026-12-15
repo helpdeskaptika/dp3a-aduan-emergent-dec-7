@@ -1,0 +1,102 @@
+{
+  "iteration": 4,
+  "mode": "retest",
+  "passed": 20,
+  "failed": 1,
+  "bugs": [
+    {
+      "criterion": "Tautan login di header",
+      "severity": "medium",
+      "description": "On desktop (>=1280px), header-admin-link renders as an icon-only <a href=\"/admin\"> with aria-label 'Portal Petugas' and empty text content. The acceptance criterion requires it to display the text 'Login Petugas'. The link href and the /admin -> /sign-in redirect both work correctly (cross-checked), so this is a frontend copy/markup gap, not a broken flow.",
+      "evidence": "Browser check header-admin-link-shows-login-text: expect(locator).toHaveText(/Login Petugas/i) failed, Received string: \"\" on <a href=\"/admin\" aria-label=\"Portal Petugas\" data-testid=\"header-admin-link\">. Source: frontend/src/components/site/Header.tsx lines 108-115 (icon only, no visible label). Screenshot: header-admin-link-shows-login-text-header-admin-link-desktop.png confirms icon-only rendering. grep for 'Login Petugas' across frontend/src returns no matches."
+    }
+  ],
+  "action_items": [
+    "Add visible text 'Login Petugas' to header-admin-link (frontend/src/components/site/Header.tsx) for desktop >=1280px per spec; currently icon-only."
+  ],
+  "retest_needed": true,
+  "checks": [
+    {
+      "criterion": "Superadmin mengganti logo",
+      "name": "content-branding-logo-and-name",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Uploaded PNG via content-logo-input -> content-logo-preview rendered as <img>; after Simpan Konten, public header-logo-image and footer-logo-image are <img> elements; GET of the img src returned 200 with content-type image/*; reverted via 'Pakai logo bawaan' -> header-logo-image became a <span> (default icon). Screens: branding-saved-admin, public-header-branding, header-default-logo-restored."
+    },
+    {
+      "criterion": "Superadmin mengganti logo (API)",
+      "name": "test_tscheck_content_branding.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "PUT /api/content with branding.logo_url='/api/files/tscheck-fake-logo-id' -> 200, saved.branding.logo_url matches; GET /api/content (public) reflects it; POST /api/content/reset -> 200 restores logo_url=''."
+    },
+    {
+      "criterion": "Ubah nama & subjudul instansi",
+      "name": "content-branding-logo-and-name",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Filled content-brand-name-input and bilingual tagline, saved; public header/footer show new brand name; toggling lang-option-en shows the English subtitle text. Screenshot public-header-branding-en."
+    },
+    {
+      "criterion": "Kembali ke logo bawaan",
+      "name": "content-branding-logo-and-name",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicked content-logo-remove-button + Simpan -> header-logo-image element tagName became SPAN (default icon), confirmed via toHaveJSProperty assertion and screenshot header-default-logo-restored.png."
+    },
+    {
+      "criterion": "Validasi & hak akses branding",
+      "name": "test_tscheck_content_branding.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "PUT /api/content with branding.logo_url='javascript:alert(1)' -> 422; admin (non-superadmin) PUT /api/content -> 403; GET /api/content always includes branding.name='DP3A KABUPATEN DOMPU' default."
+    },
+    {
+      "criterion": "Tautan login di header",
+      "name": "header-admin-link-shows-login-text",
+      "lane": "browser",
+      "status": "failed",
+      "evidence": "At 1280x800, header-admin-link has empty text content (icon-only, aria-label 'Portal Petugas'), not 'Login Petugas' as required. href=/admin is correct and admin-portal-requires-login check confirms /admin redirects to /sign-in when logged out."
+    },
+    {
+      "criterion": "Tautan login di header (redirect)",
+      "name": "admin-portal-requires-login",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Re-ran existing check: unauthenticated visit to /admin redirects to /sign-in."
+    },
+    {
+      "criterion": "Regresi konten & dashboard",
+      "name": "content-management-save-and-reset",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Re-ran (updated for new default branding tab + Clerk OTP-first login flow): edited Beranda/Profil/Layanan/Kontak tabs, saved, verified on public pages, reset restored defaults."
+    },
+    {
+      "criterion": "Regresi suite iteration_3 (backend)",
+      "name": "pytest backend/tests",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "cd backend && python -m pytest -q: 48 passed (44 pre-existing + 4 new content_branding tests) after clearing tracking_logs/submission_logs; one initial run hit a flaky httpx.ReadTimeout on test_tscheck_news_upload.py which passed cleanly on rerun (classified flaky, not a bug)."
+    },
+    {
+      "criterion": "Regresi suite iteration_3 (browser, sampled)",
+      "name": "activity-log-shows-entries / dashboard-role-based-tabs / news-management-photo-upload / reports-csv-download / stats-manual-auto / user-management-change-role / complaint-submission-flow / language-toggle-switches-text / news-and-stats-pages / public-url-complaint-and-track-flow / static-pages-render-without-errors / ticket-tracking-shows-status / tracking-rate-limit-shows-message",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "All 13 pre-existing browser checks re-run by name and passed. Patched their shared login() helper (6 files) to handle Clerk now presenting the email-OTP screen directly instead of password-first for these test accounts -- this is a Clerk test-account auth flow change over time, not an app bug; without the fix these checks failed consistently (not flaky) on waitForSelector for the password field."
+    },
+    {
+      "criterion": "Ingress sanity (public preview URL)",
+      "name": "branding-public-preview-url",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Hit https://dp3a-dompu--98o21e2k.preview.emergentagent.com/, header-logo-image visible, brand name 'DP3A KABUPATEN DOMPU' visible; GET /api/content via page.request returned 200 with branding.name default."
+    }
+  ],
+  "notes": [
+    "Recreated /tmp/clerk_users.json (lost between sessions) from existing Clerk users + users collection docs found via Clerk API and Mongo -- no new users/credentials were created, same tscheck_* accounts from iteration_3 were reused.",
+    "Updated 6 pre-existing browser checks' login() helper and 1 check's default-tab assumption (branding tab is now default, not hero) to keep them passing -- these are check-maintenance fixes, not relaxations of assertions.",
+    "Cleanup performed: POST /api/content/reset (branding back to default, no logo) and tracking_logs/submission_logs cleared before and after the run."
+  ]
+}

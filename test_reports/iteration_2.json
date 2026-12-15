@@ -1,0 +1,91 @@
+{
+  "iteration": 2,
+  "summary": "Retest of security-hardening fixes (SEC-001..SEC-004): 24 backend pytest tests passed, 1 frontend vitest unit check passed, 9 browser checks passed (1 flaky once on the public preview URL due to a hydration-race on first click, confirmed not a bug via backend health + retry). 0 bugs found.",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "criterion": "SEC-001 tiket tidak bisa ditebak",
+      "name": "test_tscheck_public_complaint.py (test_anonymous_complaint_returns_ticket, test_identified_complaint_with_name_succeeds, test_legacy_ticket_still_trackable)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/complaints -> 201, ticket_number e.g. 'DPU-2026-9BUVA-49KGN' matches DPU-<year>-[A-Z0-9]{5}-[A-Z0-9]{5}, no 0/O/1/I chars present; GET /api/complaints/track/DPU-2026-08819 (legacy 5-digit seed ticket) -> 200."
+    },
+    {
+      "criterion": "SEC-001 kronologi tidak bocor",
+      "name": "test_tscheck_ticket_tracking.py + test_tscheck_public_complaint.py (chronology/reporter_* absence assertions)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/complaints/track/DPU-2026-08819 -> 200 body has status/officer_notes/history_logs but NO chronology, reporter_name, reporter_phone, reporter_email keys; POST response for new complaints likewise omits them."
+    },
+    {
+      "criterion": "SEC-001 kronologi tidak bocor (UI)",
+      "name": "ticket-tracking-shows-status",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/lacak with DPU-2026-08819 shows track-result, officer notes, history with no error; unknown ticket shows track-not-found. Screenshots known-ticket.png / unknown-ticket.png."
+    },
+    {
+      "criterion": "SEC-001 pembatasan pelacakan",
+      "name": "test_tscheck_rate_limits.py (test_tracking_rate_limit_429_after_20, test_tracking_spoofed_left_most_xff_does_not_bypass_limit)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "21st GET /api/complaints/track/<miss> from same IP in 10min -> 429 'Terlalu banyak percobaan pelacakan...'; via the real public ingress, 20 lookups each with a different spoofed left-most X-Forwarded-For hop still hit 429 on the 21st because the server keys on the right-most (LB-appended) hop, ignoring the caller-controlled left value."
+    },
+    {
+      "criterion": "SEC-001 pembatasan pelacakan (UI)",
+      "name": "tracking-rate-limit-shows-message",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "After 21 lookups via page.request, /lacak UI submit shows toast matching /Terlalu banyak percobaan pelacakan/i. Screenshot rate-limited.png; one console 429 logged (expected)."
+    },
+    {
+      "criterion": "Pembatasan pengaduan",
+      "name": "test_tscheck_rate_limits.py::test_submission_rate_limit_429_after_10",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "11th POST /api/complaints from same IP within an hour -> 429 'Terlalu banyak pengaduan dari perangkat ini. Coba lagi dalam 1 jam atau hubungi SAPA 129.'; 10 fixture rows cleaned up via direct TEST_-filtered Mongo delete."
+    },
+    {
+      "criterion": "SEC-003 validasi tautan bukti & panjang input",
+      "name": "test_tscheck_validation.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "evidence_links=['javascript:alert(1)'] -> 422; 6 evidence_links -> 422; reporter_name 121 chars -> 422; incident_date='10-01-2026' -> 422; evidence_links=['https://example.com/bukti-foto.jpg'] -> 201 (fixture cleaned up)."
+    },
+    {
+      "criterion": "SEC-002 CSV formula",
+      "name": "csvSafeCell.test.ts",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Vitest unit test mirroring Admin.tsx's exportCsv() safeCell() guard: cells starting with =, +, -, @ get a leading apostrophe (e.g. '=cmd...' -> \"'=cmd...\"), normal text/ticket numbers untouched. Code inspection of Admin.tsx:149-168 confirms the actual implementation matches (regex /^[=+\\-@\\t\\r]/)."
+    },
+    {
+      "criterion": "SEC-004 CORS",
+      "name": "test_tscheck_cors.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/status and OPTIONS /api/complaints/track/... with Origin: https://evil.example -> access-control-allow-credentials header is never 'true'."
+    },
+    {
+      "criterion": "Regresi alur publik & admin",
+      "name": "complaint-submission-flow, public-url-complaint-and-track-flow, admin-portal-requires-login, test_tscheck_admin_protection.py, test_tscheck_admin_triage.py (incl. new regex-search test)",
+      "lane": "browser+backend",
+      "status": "flaky",
+      "evidence": "Backend: 401 w/o token, petugas 403, admin 200 on /complaints & /users; PATCH status visible on public track (200); GET /complaints?q=(a+)+ -> 200 (re.escape confirmed, no hang/500). Browser localhost flow passed on first try (updated ticket-format regex to DPU-YYYY-XXXXX-XXXXX). Public-URL flow (anonymous submit -> ticket -> Lacak Sekarang -> result) failed twice with mode-toggle click not registering (page hydration race right after navigation to the public URL), then passed after adding a toBeVisible('Mode anonim aktif') confirmation + one retry; a parallel curl POST to the public URL returned 201 the whole time, confirming the backend was healthy and this was a frontend timing flake, not a data/app bug."
+    }
+  ],
+  "bugs": [],
+  "action_items": [
+    "The public-preview-URL complaint form occasionally needs an extra beat after navigation before the Anonim/Beridentitas mode-toggle click registers (observed twice before a confirm+retry made it reliable). Not reproducible on localhost; backend confirmed healthy throughout via curl 201s. Worth a quick look if it recurs for real users with slow connections, but not blocking — classified as a browser-automation timing flake, not an app bug."
+  ],
+  "retest_needed": false,
+  "notes": [
+    "Backend suite: 24/24 passed (python -m pytest -q backend/tests/), including 4 new files: test_tscheck_rate_limits.py, test_tscheck_validation.py, test_tscheck_cors.py, plus additions to test_tscheck_public_complaint.py (new ticket-format regex + leak assertions + legacy-ticket test), test_tscheck_ticket_tracking.py (chronology leak assertion), test_tscheck_admin_triage.py (ReDoS-safe search test).",
+    "Frontend: new vitest unit test src/pages/__tests__/csvSafeCell.test.ts (1 file, 2 tests) mirrors Admin.tsx's CSV formula-injection guard; code-reviewed the real implementation (Admin.tsx lines 149-168) to confirm behavioural parity since a full admin-login browser flow (Clerk sign-in) was out of scope for this fast retest and the existing backend admin-triage test already exercises authenticated admin actions end to end.",
+    "Updated stale assertions from iteration_1: the browser check complaint-submission-flow and its own ticket-number regex were still expecting the old 5-digit format; fixed to the new 10-char unambiguous-alphabet format and reran to passed.",
+    "Rate-limit isolation discipline followed per briefing: tracking_logs/submission_logs cleared via delete_many({}) before and after the rate-limit backend tests, before/after the tracking-rate-limit-shows-message browser check, and again before/after the public-URL regression run.",
+    "Cleaned up 11 TEST_-prefixed complaint fixtures at the end of the run (deleted by chronology regex filter, never touching the 4 named seed tickets DPU-2026-08819/09052/08417/09331). Removed 2 scratch debug-*.mjs files created only to diagnose the public-URL flake; they are not part of the final checks[] set.",
+    "No customer_case was provided in this briefing (empty string)."
+  ]
+}

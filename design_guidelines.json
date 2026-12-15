@@ -1,0 +1,295 @@
+{
+  "project_title": "Dinas Pemberdayaan Perempuan & Perlindungan Anak (DP3A) Kabupaten Dompu",
+  "archetype": "ORGANIC & EARTHY / ADVOCACY WARMTH (Warm Terracotta/Amber + Deep Forest Teal + Reassuring Cream)",
+  "context": "Public Government Advocacy Portal + Anonymous Incident Complaint Reporting System + Admin Verification Dashboard",
+  "typography": {
+    "heading_font": "Plus Jakarta Sans Variable",
+    "body_font": "Plus Jakarta Sans Variable",
+    "font_import": "@import \"@fontsource-variable/plus-jakarta-sans\";",
+    "scale_px": {
+      "display": 56,
+      "h1": 42,
+      "h2": 32,
+      "h3": 24,
+      "h4": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "font_rules": {
+      "headings": "font-bold tracking-tight text-slate-900 dark:text-slate-100",
+      "subheadings": "font-medium text-slate-700 dark:text-slate-300 leading-relaxed",
+      "body": "font-normal text-slate-700 dark:text-slate-300 leading-relaxed",
+      "overlines": "text-xs uppercase font-bold tracking-[0.18em] text-amber-700 dark:text-amber-400"
+    }
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAF8F5",
+        "on_bg": "#1E293B",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#0F766E",
+          "error": "#B91C1C",
+          "success": "#047857",
+          "warning": "#C2410C"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#0D9488",
+          "error": "#BE123C",
+          "success": "#059669"
+        }
+      },
+      {
+        "name": "banner_teal",
+        "kind": "solid",
+        "bg": "#0F3F3B",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#CBD5E1",
+        "roles": {
+          "link": "#FBBF24",
+          "badge_bg": "#134E48"
+        }
+      },
+      {
+        "name": "banner_warm_amber",
+        "kind": "solid",
+        "bg": "#FFF7ED",
+        "on_bg": "#7C2D12",
+        "on_bg_muted": "#9A3412"
+      },
+      {
+        "name": "hero",
+        "kind": "solid",
+        "bg": "#082F2C",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E2E8F0",
+        "roles": {
+          "highlight": "#F97316",
+          "link": "#38BDF8"
+        }
+      },
+      {
+        "name": "dark_page",
+        "kind": "solid",
+        "bg": "#0B1514",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "dark_panel",
+        "kind": "solid",
+        "bg": "#132321",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8"
+      }
+    ],
+    "accent": "#EA580C",
+    "on_accent": "#FFFFFF",
+    "secondary_accent": "#0D9488",
+    "on_secondary_accent": "#FFFFFF",
+    "emergency_red": "#DC2626",
+    "on_emergency": "#FFFFFF"
+  },
+  "entry_surfaces": {
+    "/": "split hero with direct emergency hotline + complaint trigger left, verified quick stats and warm advocacy imagery right",
+    "/pengaduan": "warm focused card layout with anonymous mode toggle, category selector, file upload, and instant ticket generator",
+    "/lacak": "ticket lookup search box leading to an interactive visual progress timeline with stage badges",
+    "/tentang": "editorial narrative grid with vision, mission, structure, and legal basis of DP3A Kab. Dompu",
+    "/layanan": "service catalog cards detailing 6 UPTD PPA pillars with actionable consultation booking",
+    "/berita": "news & educational articles grid with category filters and search",
+    "/statistik": "interactive dashboard with Recharts for case demographics, resolution rate, and yearly trends",
+    "/kontak": "contact directory with emergency hotlines (SAPA 129 + Dompu Local UPTD), interactive map guide, and inquiry form",
+    "/admin/login": "clean government-styled credential card with secure token handling and role badge",
+    "/admin": "dense case triage table with status chips, category filters, quick update modal, and export options"
+  },
+  "image_urls": {
+    "hero_advocacy": {
+      "url": "https://images.unsplash.com/photo-1604881991720-f91add269bed?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxjb3Vuc2VsaW5nJTIwc3VwcG9ydCUyMHNlc3Npb24lMjBlbXBhdGh5fGVufDB8fHx8MTc5NTY3NDg4Nnww&ixlib=rb-4.1.0&q=85",
+      "description": "Two people holding hands in empathy and comfort",
+      "placement": "Hero section badge & Counseling services highlight"
+    },
+    "children_protection": {
+      "url": "https://images.unsplash.com/photo-1602436409073-79482153f14e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWFuJTIwZmFtaWx5JTIwbW90aGVyJTIwY2hpbGR8ZW58MHx8fHwxNzk1Njc0ODg2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Indonesian girl in traditional motifs representing child protection",
+      "placement": "Child Protection (Perlindungan Anak) section & articles"
+    },
+    "consultation_room": {
+      "url": "https://images.unsplash.com/photo-1573497491208-6b1acb260507?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwzfHxjb3Vuc2VsaW5nJTIwc3VwcG9ydCUyMHNlc3Npb24lMjBlbXBhdGh5fGVufDB8fHx8MTc5NTY3NDg4Nnww&ixlib=rb-4.1.0&q=85",
+      "description": "Two women seated across a table in psychological consultation",
+      "placement": "UPTD PPA Service & Legal Aid / Psychological Support section"
+    },
+    "family_wellbeing": {
+      "url": "https://images.unsplash.com/photo-1729695632364-e057cdf7eb2f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxpbmRvbmVzaWFuJTIwZmFtaWx5JTIwbW90aGVyJTIwY2hpbGR8ZW58MHx8fHwxNzk1Njc0ODg2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Indonesian father and son in Dompu rural setting",
+      "placement": "Family resilience and community development pillar"
+    },
+    "community_empowerment": {
+      "url": "https://images.unsplash.com/photo-1708513524652-0e1694d7ebdd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwzfHxjb3Vuc2VsaW5nJTIwc3VwcG9ydCUyMHNlc3Npb24lMjBlbXBhdGh5fGVufDB8fHx8MTc5NTY3NDg4Nnww&ixlib=rb-4.1.0&q=85",
+      "description": "Group of women gathered for community socialization in rural village",
+      "placement": "Pemberdayaan Perempuan / Women Empowerment section & news"
+    }
+  },
+  "layout_and_grids": {
+    "header": {
+      "style": "Crystal glassmorphism (`bg-white/90 dark:bg-[#0B1514]/90 backdrop-blur-md border-b border-amber-900/10 dark:border-teal-900/40 sticky top-0 z-50`)",
+      "elements": [
+        "Emergency Hotline Pill (SAPA 129 & Dompu Hotline 0852-3888-DP3A)",
+        "Official Logo badge + 'DP3A KABUPATEN DOMPU' + 'Nusa Tenggara Barat'",
+        "Desktop Nav (Beranda, Layanan, Pengaduan, Lacak Kasus, Statistik, Berita, Kontak)",
+        "Language Switcher (ID / EN)",
+        "Dark/Light Theme Toggle",
+        "Primary CTA button: 'Lapor Pengaduan' (Orange High-Visibility Pill)",
+        "Admin Portal quick link"
+      ]
+    },
+    "hero_section": {
+      "type": "Asymmetric Bento with Trust Anchors",
+      "left_col": "Badge 'Layanan Resmi DP3A Kab. Dompu' + H1 'Ruang Aman & Perlindungan Hak Perempuan dan Anak Dompu' + Subtitle + Action buttons ('Buat Pengaduan Sekarang' & 'Lacak Tiket Laporan') + Anonymous Safe Notice",
+      "right_col": "Emergency Card (Hotline 129 / WhatsApp 24 Jam) + Live Quick Stat Chips (Kasus Tertangani 94.2%, Konseling Gratis, Layanan Hukum & Medis Siaga) + Imagery"
+    },
+    "features_bento": {
+      "grid": "grid-cols-1 md:grid-cols-3 gap-6",
+      "cards": [
+        "1. Pengaduan Cepat & Anonim (Kerahasiaan 100% Terjamin)",
+        "2. Pendampingan Hukum & Visum (Didampingi Advokat & UPTD PPA)",
+        "3. Konseling Psikologis & Trauma Healing (Psikolog Klinis Berpengalaman)",
+        "4. Rumah Aman (Shelter Rahasia untuk Korban)",
+        "5. Pemberdayaan Ekonomi Perempuan & UMKM",
+        "6. Edukasi & Pencegahan Perkawinan Usia Anak"
+      ]
+    },
+    "stats_section": {
+      "layout": "Interactive chart component with Recharts (BarChart & PieChart) showing handled cases per category (KDRT, Kekerasan Seksual, Penelantaran, Pelecehan Fisik, Trafficking) across 8 Kecamatan in Kab. Dompu (Dompu, Woja, Hu'u, Kempo, Kilo, Manggelewa, Pajo, Pekat)"
+    },
+    "complaint_workflow": {
+      "steps": [
+        "1. Pengisian Formulir (Pilih Opsi Anonim atau Beridentitas, isi rincian kejadian & bukti)",
+        "2. Dapatkan Nomor Tiket Unik (contoh: DPU-2026-08819)",
+        "3. Verifikasi Petugas UPTD PPA (Maks 1x24 Jam)",
+        "4. Tindak Lanjut & Pendampingan (Psikolog, Hukum, atau Medis)",
+        "5. Penyelesaian & Rekomendasi"
+      ]
+    },
+    "deployment_guide_modal_or_page": {
+      "feature": "A comprehensive 'Panduan Deployment' (Deployment Manual) interactive modal / dedicated tab with step-by-step instructions for Ubuntu VPS / Docker / Cloud hosting, MongoDB configuration, Supervisor setup, and Domain DNS mapping for Dompu Regency government infrastructure (.dompukab.go.id)."
+    }
+  },
+  "bilingual_dictionary": {
+    "languages": ["id", "en"],
+    "defaults": "id",
+    "key_translations": {
+      "nav_home": {"id": "Beranda", "en": "Home"},
+      "nav_about": {"id": "Tentang Kami", "en": "About Us"},
+      "nav_services": {"id": "Layanan", "en": "Services"},
+      "nav_complaint": {"id": "Lapor Pengaduan", "en": "Submit Report"},
+      "nav_track": {"id": "Lacak Laporan", "en": "Track Report"},
+      "nav_stats": {"id": "Statistik Kasus", "en": "Case Statistics"},
+      "nav_news": {"id": "Berita & Edukasi", "en": "News & Articles"},
+      "nav_contact": {"id": "Kontak & Lokasi", "en": "Contact & Hotline"},
+      "nav_admin": {"id": "Portal Petugas", "en": "Officer Portal"},
+      "nav_deploy": {"id": "Panduan Deploy", "en": "Deployment Guide"}
+    }
+  },
+  "backend_and_database_architecture": {
+    "collections": [
+      {
+        "name": "complaints",
+        "indexes": ["id (unique)", "ticket_number (unique)", "status", "category", "created_at", "kecamatan"],
+        "schema": {
+          "id": "uuid4 string",
+          "ticket_number": "string (e.g. DPU-2026-XXXX)",
+          "is_anonymous": "boolean",
+          "reporter_name": "string (optional)",
+          "reporter_phone": "string (optional)",
+          "reporter_email": "string (optional)",
+          "victim_category": "string ('Perempuan Dewasa' | 'Anak Laki-laki' | 'Anak Perempuan' | 'Lainnya')",
+          "category": "string ('KDRT' | 'Kekerasan Seksual' | 'Perlindungan Anak' | 'Trafficking/TPPO' | 'Penelantaran & Eksploitasi' | 'Diskriminasi' | 'Lainnya')",
+          "kecamatan": "string ('Dompu' | 'Woja' | 'Hu\\u0027u' | 'Kempo' | 'Kilo' | 'Manggelewa' | 'Pajo' | 'Pekat')",
+          "incident_date": "string (ISO date)",
+          "chronology": "string",
+          "needs_emergency_shelter": "boolean",
+          "needs_psychological_aid": "boolean",
+          "needs_legal_aid": "boolean",
+          "evidence_files": "array of strings/URLs",
+          "status": "string ('Baru' | 'Diverifikasi' | 'Dalam Proses' | 'Selesai' | 'Ditolak')",
+          "priority": "string ('Tinggi' | 'Sedang' | 'Rendah')",
+          "officer_notes": "string",
+          "history_logs": "array of { timestamp, status, updated_by, note }",
+          "created_at": "ISO datetime UTC",
+          "updated_at": "ISO datetime UTC"
+        }
+      },
+      {
+        "name": "news",
+        "indexes": ["id (unique)", "slug (unique)", "category", "created_at"],
+        "schema": {
+          "id": "uuid4 string",
+          "title_id": "string",
+          "title_en": "string",
+          "slug": "string",
+          "summary_id": "string",
+          "summary_en": "string",
+          "content_id": "string",
+          "content_en": "string",
+          "category": "string ('Edukasi' | 'Kegiatan' | 'Regulasi' | 'Sosialisasi')",
+          "image_url": "string",
+          "author": "string",
+          "read_time_minutes": "integer",
+          "created_at": "ISO datetime UTC"
+        }
+      },
+      {
+        "name": "case_statistics",
+        "indexes": ["id (unique)", "year", "month"],
+        "schema": {
+          "id": "uuid4 string",
+          "year": "integer",
+          "total_cases": "integer",
+          "resolved_cases": "integer",
+          "by_category": "object",
+          "by_kecamatan": "object",
+          "updated_at": "ISO datetime UTC"
+        }
+      }
+    ],
+    "admin_auth": {
+      "mechanism": "Emergent-managed / password-authenticated secure session",
+      "default_demo_credentials": {
+        "username": "admin_dp3a",
+        "password": "Password123!",
+        "role": "Petugas UPTD PPA Dompu"
+      }
+    }
+  },
+  "instructions_to_main_agent": {
+    "core_principles": [
+      "1. Build a warm, reassuring, highly professional government portal with both Bahasa Indonesia and English support.",
+      "2. The Complaint Reporting (Lapor Pengaduan) must be frictionless: clear anonymous toggle, reassuring confidentiality notice, comprehensive category choices, and immediate generation of a copyable ticket code.",
+      "3. The Track Ticket (Lacak Laporan) must allow any citizen to enter their ticket code and see real-time verification stages with status badges, officer notes, and advice.",
+      "4. Provide an interactive Case Statistics (Statistik Kasus) page with Recharts showing real Dompu kecamatan data and resolution breakdown.",
+      "5. Admin Dashboard (/admin) must be complete: triage complaints, update status (Baru -> Diverifikasi -> Diproses -> Selesai), filter by category/kecamatan/status, write official response, and export summary.",
+      "6. Dedicated 'Panduan Deployment' interactive guide modal / page to answer the user's specific request ('dn berikan panduan mendeploynya') detailing Ubuntu, VPS, Nginx, Systemd/Supervisor, SSL Certbot, and domain setup.",
+      "7. All interactive buttons, forms, status pills, and testable elements must include clean `data-testid` attributes."
+    ],
+    "critical_styling_rules": [
+      "Use Tailwind v4 in `frontend/src/index.css`. Maintain warm earthy terracotta and deep forest teal accents.",
+      "Never use bare unstyled HTML buttons or raw dropdowns; use the preinstalled shadcn/ui components (`@/components/ui/`).",
+      "Ensure color contrast: high-contrast dark text on warm light surfaces, bright readable text on deep teal surfaces.",
+      "Integrate `sonner` toasts for all form submissions and status updates."
+    ]
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_slop_directive": "Avoid bland AI corporate monotony. Blend cultural warmth of Dompu (Mbojo motifs & warm advocacy tones) with crisp modern utility.",
+    "testing_readiness": "All inputs, buttons, filter tabs, modal triggers, and status badges must have descriptive kebab-case `data-testid`."
+  }
+}
