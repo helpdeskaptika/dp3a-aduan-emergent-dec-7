@@ -35,8 +35,9 @@ docker compose up --build
 ```
 
 Open `http://localhost:3000`. The initial local superadmin is created in
-MongoDB from `ADMIN_EMAIL` and `ADMIN_PASSWORD`; no Clerk account or API is
-required. MongoDB data is persisted in the `mongo_data` volume.
+MongoDB from `ADMIN_EMAIL` and `ADMIN_PASSWORD`; no external identity provider
+or API is required. MongoDB data is persisted in the `mongo_data` volume and
+uploaded images in the `uploads_data` volume.
 
 ## The `/api` proxy convention
 
@@ -183,28 +184,18 @@ matching Chromium browsers live at `/pw-browsers`.
 The backend lane is pytest: this template's backend is Python, so `vitest` does
 not apply to it.
 
-## Pod conventions
+## Operations
 
-This template runs under supervisord in the Emergent agent pod — supersedes any
-local-run instructions above.
-
-- Backend, frontend, and `mongod` are each a supervisor program. After code or
-  config changes, restart and wait for readiness:
+Production runs through Docker Compose on your own server. After code or
+configuration changes, rebuild the affected containers:
 
   ```bash
-  sudo supervisorctl restart frontend backend
-  until curl -sf -o /dev/null http://localhost:3000; do sleep 2; done
+  docker compose up -d --build
   ```
 
-- Status, only after a restart you triggered:
-  `sudo supervisorctl status frontend backend`. Logs:
-  `/var/log/supervisor/backend.err.log`, `backend.out.log`,
-  `frontend.err.log`.
-- App in a browser: the pod's preview URL (frontend, port `3000`). Backend API
-  directly at port `8001`.
-- `mongod` runs locally in the pod (`--bind_ip_all`); `MONGO_URL` in
-  `backend/.env` points at `localhost`, no separate Mongo container.
-- Both dev servers hot-reload on file edits (uvicorn `--reload` for the backend,
-  Vite HMR for the frontend); no rebuild step needed for normal iteration. A
-  restart is still needed after changing `.env`, `requirements.txt`, or
-  `vite.config.ts`.
+- Check services and logs with `docker compose ps` and `docker compose logs -f`.
+- The frontend is available on port `3000`; the backend is available on port
+  `8001` for diagnostics. In production, expose only the frontend through a
+  reverse proxy.
+- MongoDB data is stored in `mongo_data`; uploaded files are stored in
+  `uploads_data`. Back up both volumes.

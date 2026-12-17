@@ -1,53 +1,40 @@
-"""Emergent Managed Object Storage (per the integration playbook): put/get through the
-integration proxy with a session-scoped storage key. Sync `requests` — call via a thread."""
+"""Local file storage for uploaded images."""
 
-import logging
 import os
+from pathlib import Path
 
-import requests
 
-logger = logging.getLogger("dp3a.storage")
-
-STORAGE_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
-STORAGE_URL = STORAGE_BASE.rstrip("/") + "/objstore/api/v1/storage"
 APP_NAME = "dp3a-dompu"
-
-_storage_key: str | None = None
-
-
-def init_storage(force: bool = False) -> str:
-    global _storage_key
-    if _storage_key and not force:
-        return _storage_key
-    resp = requests.post(f"{STORAGE_URL}/init", json={"emergent_key": os.environ.get("EMERGENT_LLM_KEY")}, timeout=30)
-    resp.raise_for_status()
-    _storage_key = resp.json()["storage_key"]
-    return _storage_key
+DEFAULT_STORAGE_ROOT = Path(__file__).resolve().parents[1] / "uploads"
+STORAGE_ROOT = Path(os.environ.get("UPLOAD_DIR", str(DEFAULT_STORAGE_ROOT))).resolve()
 
 
-def _with_key_retry(do):
-    """A 404 can mean the cached key went inactive: re-mint once and retry."""
-    resp = do(init_storage())
-    if resp.status_code == 404:
-        resp = do(init_storage(force=True))
-    resp.raise_for_status()
-    return resp
+def init_storage() -> str:
+    """Create the local storage directory when the application starts."""
+    STORAGE_ROOT.mkdir(parents=True, exist_ok=True)
+    return str(STORAGE_ROOT)
+
+
+def _safe_path(relative_path: str) -> Path:
+    """Resolve a stored path and reject path traversal outside storage."""
+    target = (STORAGE_ROOT / relative_path).resolve()
+    if target != STORAGE_ROOT and STORAGE_ROOT not in target.parents:
+        raise ValueError("Invalid storage path")
+    return target
 
 
 def put_object(path: str, data: bytes, content_type: str) -> dict:
-    resp = _with_key_retry(
-        lambda key: requests.put(
-            f"{STORAGE_URL}/objects/{path}",
-            headers={"X-Storage-Key": key, "Content-Type": content_type},
-            data=data,
-            timeout=120,
-        )
-    )
-    return resp.json()
+    """Write an object atomically and return metadata for MongoDB."""
+    del content_type
+    target = _safe_path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    temporary.write_bytes(data)
+    temporary.replace(target)
+    return {"path": path, "size": len(data)}
 
 
 def get_object(path: str) -> tuple[bytes, str]:
-    resp = _with_key_retry(
-        lambda key: requests.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": key}, timeout=60)
-    )
-    return resp.content, resp.headers.get("Content-Type", "application/octet-stream")
+    """Read an object from local storage."""
+    target = _safe_path(path)
+    return target.read_bytes(), ""

@@ -1,5 +1,5 @@
 """Image uploads for news (superadmin) and public serving through the backend.
-Storage has no public URLs; the DB record is the source of truth (soft delete only)."""
+Storage is local to the server; the DB record is the source of truth (soft delete only)."""
 
 import asyncio
 import uuid
@@ -42,7 +42,7 @@ async def upload_image(file: UploadFile = File(...), actor: dict = Depends(requi
     try:
         result = await asyncio.to_thread(put_object, f"{APP_NAME}/news/{file_id}.{ext}", data, content_type)
     except Exception:
-        raise HTTPException(status_code=502, detail="Penyimpanan file sedang bermasalah, coba lagi")
+        raise HTTPException(status_code=500, detail="Penyimpanan file sedang bermasalah, coba lagi")
     await db.files.insert_one(
         {
             "id": file_id,
@@ -67,7 +67,7 @@ async def serve_file(file_id: str):
     try:
         data, _ = await asyncio.to_thread(get_object, record["storage_path"])
     except Exception:
-        raise HTTPException(status_code=502, detail="File sedang tidak dapat diambil")
+        raise HTTPException(status_code=404, detail="File tidak ditemukan")
     return Response(
         content=data,
         media_type=record["content_type"],

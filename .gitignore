@@ -63,6 +63,7 @@ chainlit.md
 
 # Data and databases
 agenthub/agents/youtube/db
+backend/uploads/
 
 # Archive files and large assets
 **/*.zip
@@ -84,8 +85,6 @@ android-sdk/
 # Testing workspace artifacts
 /tests/test-results/
 
-# overlay black-box crash/user-report dumps — session data, never history
-**/.emergent/recordings/
 .env
 .env.*
 *.env

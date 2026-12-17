@@ -7,7 +7,7 @@ Bilingual (ID default / EN toggle) public site of the Women's Empowerment & Chil
 - `/pengaduan` complaint form — anonymous or identified (name required when identified). Ticket `DPU-<year>-XXXXX-XXXXX`.
 - `/lacak?tiket=` public tracking (status, history, officer response only — no chronology/identity)
 - `/statistik` charts from `/api/stats`; `/berita`, `/berita/:slug`
-- `/admin?tab=<key>` dashboard; `/sign-in`, `/sign-up` (Clerk)
+- `/admin?tab=<key>` dashboard; `/sign-in`, `/sign-up` (local authentication)
 
 ## Roles & permissions (backend/lib/roles.py)
 - superadmin: everything — tabs overview, complaints, reports (incl. audit CSV), news, content, stats, users, audit
@@ -17,7 +17,7 @@ Bilingual (ID default / EN toggle) public site of the Women's Empowerment & Chil
 - `/api/me` returns role + permissions; frontend shows tabs by permission.
 
 ## API (all under /api)
-- Public: POST /complaints, GET /complaints/track/{ticket}, GET /news, GET /news/{slug}, GET /stats, GET /content, GET /files/{id}, GET /clerk/config
+- Public: POST /complaints, GET /complaints/track/{ticket}, GET /news, GET /news/{slug}, GET /stats, GET /content, GET /files/{id}
 - dashboard:read: GET /stats/auto?year= (live counts from complaints; Ditolak excluded from total; resolved = Selesai)
 - complaints:read/update: GET /complaints?status&category&kecamatan&q, GET/PATCH /complaints/{id} (no delete route)
 - reports:export: GET /reports/columns, /reports/complaints.csv (start,end YYYY-MM-DD WITA, status, category, kecamatan, columns=comma keys, sep=semicolon|comma, header=true|false), /reports/summary.csv, /reports/stats.csv
@@ -25,7 +25,7 @@ Bilingual (ID default / EN toggle) public site of the Women's Empowerment & Chil
 - news:manage: POST /news, PUT /news/{id}, DELETE /news/{id} (soft delete is_deleted)
 - content:manage: PUT /content, POST /content/reset (content includes `branding`: logo_url (/api/files/… or https), name, tagline{id,en} — shown in header & footer)
 - stats:manage: PUT /stats/{year} (source manual|auto), DELETE /stats/{year}
-- uploads:create: POST /uploads (multipart `file`, jpg/png/webp ≤5MB, magic-byte check) → {url:/api/files/{id}} (Emergent object storage)
+- uploads:create: POST /uploads (multipart `file`, jpg/png/webp ≤5MB, magic-byte check) → {url:/api/files/{id}} (local volume storage)
 - users:manage: GET /users, PATCH /users/{user_id}/role
 
 ## Data (Mongo)

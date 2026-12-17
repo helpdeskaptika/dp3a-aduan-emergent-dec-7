@@ -263,7 +263,7 @@
       }
     ],
     "admin_auth": {
-      "mechanism": "Emergent-managed / password-authenticated secure session",
+      "mechanism": "Local password-authenticated secure session",
       "default_demo_credentials": {
         "username": "admin_dp3a",
         "password": "Password123!",

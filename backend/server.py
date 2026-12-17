@@ -42,14 +42,8 @@ async def lifespan(app: FastAPI):
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
     app.state.role_task = asyncio.create_task(promote_bootstrap_superadmins())
 
-    async def _init_storage() -> None:
-        try:
-            await asyncio.to_thread(init_storage)
-            logger.info("Object storage initialized")
-        except Exception as exc:  # uploads retry init on first use
-            logger.error("Object storage init failed: %s", exc)
-
-    app.state.storage_task = asyncio.create_task(_init_storage())
+    init_storage()
+    logger.info("Local file storage initialized")
     yield
     app.state.index_task.cancel()  # stop a build still running before its client closes
     with suppress(asyncio.CancelledError):

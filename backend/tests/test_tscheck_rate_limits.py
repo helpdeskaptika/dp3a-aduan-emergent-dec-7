@@ -40,7 +40,7 @@ def test_tracking_rate_limit_429_after_20(client, clear_rate_logs):
 
 
 PUBLIC_URL = os.environ.get(
-    "PUBLIC_APP_URL", "https://dp3a-dompu--98o21e2k.preview.emergentagent.com"
+    "PUBLIC_APP_URL", "http://localhost:3000"
 )
 
 

@@ -7,7 +7,7 @@
 | **Pemilik produk** | DP3A Kabupaten Dompu, Nusa Tenggara Barat |
 | **Versi dokumen** | 1.0 |
 | **Status** | MVP + Dashboard Superadmin — sudah dibangun dan diuji (preview); versi sebelumnya sudah tayang |
-| **URL produksi** | https://aptikaba.my.id (cadangan: https://dp3a-dompu.emergent.host) |
+| **URL produksi** | https://aptikaba.my.id |
 | **Bahasa** | Situs publik: Indonesia (utama) & Inggris · Dashboard: Indonesia |
 
 ---
@@ -76,7 +76,7 @@ Website resmi DP3A Kabupaten Dompu yang berfungsi sebagai:
 | F-05 | Berita & edukasi: daftar dengan filter kategori (Edukasi, Kegiatan, Regulasi, Sosialisasi), halaman detail | Wajib |
 | F-06 | Statistik kasus: total, selesai, tingkat penyelesaian, grafik per kategori, per kecamatan, dan tren tahunan | Wajib |
 | F-07 | Pengalih bahasa ID/EN tersimpan di perangkat | Wajib |
-| F-08 | Panduan deploy (Emergent & VPS mandiri) | Opsional |
+| F-08 | Panduan deploy VPS mandiri | Opsional |
 
 ### 6.2 Pengaduan & Pelacakan
 | ID | Kebutuhan | Prioritas |
@@ -142,7 +142,7 @@ Superadmin pertama ditentukan oleh email pada secret **ADMIN_EMAIL** (default `a
 | Aspek | Ketentuan |
 |---|---|
 | **Kerahasiaan** | Mode anonim tidak menyimpan identitas; halaman lacak tidak menampilkan kronologi/identitas; data pengaduan hanya untuk admin/superadmin |
-| **Keamanan** | Login dikelola (Clerk) dengan verifikasi email; otorisasi per izin di server; tiket acak ±10¹⁵ kombinasi; batas laju: lacak 20×/10 menit per IP + pemutus global, kirim pengaduan 10×/jam per IP; validasi panjang input & tautan bukti (http/https saja); deteksi jenis file dari isi file; perlindungan formula CSV; CORS ketat; audit keamanan sudah dilakukan & temuan diperbaiki |
+| **Keamanan** | Login lokal dengan session cookie HttpOnly; otorisasi per izin di server; tiket acak ±10¹⁵ kombinasi; batas laju: lacak 20×/10 menit per IP + pemutus global, kirim pengaduan 10×/jam per IP; validasi panjang input & tautan bukti (http/https saja); deteksi jenis file dari isi file; perlindungan formula CSV; CORS ketat; audit keamanan sudah dilakukan & temuan diperbaiki |
 | **Akuntabilitas** | Log aktivitas untuk setiap perubahan dan unduhan laporan (disimpan permanen); berita dihapus secara soft delete; pengaduan tidak dapat dihapus |
 | **Ketersediaan** | Halaman publik tetap tampil dengan teks cadangan bila server konten tidak terjangkau |
 | **Kinerja** | Halaman publik dimuat cepat; konten di-cache 5 menit di peramban; gambar dicache 1 hari |
@@ -166,9 +166,9 @@ Superadmin pertama ditentukan oleh email pada secret **ADMIN_EMAIL** (default `a
 
 - **Frontend**: React 19 + TypeScript, Vite, Tailwind CSS v4, shadcn/ui, TanStack Query, Recharts.
 - **Backend**: FastAPI (Python), MongoDB.
-- **Autentikasi**: Emergent-managed Clerk (email + kata sandi, Google).
-- **Penyimpanan file**: Emergent Managed Object Storage (foto berita).
-- **Hosting**: Emergent (HTTPS otomatis, domain kustom `aptikaba.my.id`); panduan VPS mandiri tersedia di `/panduan-deploy`.
+- **Autentikasi**: Local password authentication dengan session cookie HttpOnly.
+- **Penyimpanan file**: Local filesystem pada volume server (foto berita).
+- **Hosting**: VPS/server mandiri dengan Docker, HTTPS, dan domain kustom `aptikaba.my.id`; panduan tersedia di `/panduan-deploy`.
 
 ## 12. Status Implementasi & Pengujian
 
