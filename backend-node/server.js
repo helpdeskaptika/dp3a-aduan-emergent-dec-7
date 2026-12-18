@@ -8,6 +8,7 @@ const { MongoClient } = require("mongodb");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "..", ".env") });
 
 const app = express();
 const PORT = Number(process.env.PORT || 8001);
@@ -187,10 +188,9 @@ app.get("/api/reports/audit.csv", requirePermission("audit:read"), asyncRoute(as
 app.get("/api/", (req, res) => res.json({ message: "Hello World" }));
 
 // One-domain deployment: serve the Vite build from the same Node process.
-// Upload/copy the Vite build into the deployment `public` folder on Plesk, or
-// set FRONTEND_DIST to another absolute path. In the repository layout the
-// default is ../public; in Plesk this resolves to /httpdocs/public.
-const publicDir = path.resolve(process.env.FRONTEND_DIST || path.join(__dirname, "..", "public"));
+// On Plesk the public production build lives in /httpdocs/frontend/public.
+// FRONTEND_DIST can override this path when a different layout is used.
+const publicDir = path.resolve(process.env.FRONTEND_DIST || path.join(__dirname, "..", "frontend", "public"));
 app.use(express.static(publicDir));
 app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api")) return next();

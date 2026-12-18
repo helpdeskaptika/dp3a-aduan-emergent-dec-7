@@ -6,4 +6,4 @@ Options -Indexes
 </FilesMatch>
 
 RewriteEngine On
-RewriteRule ^(?:backend|backend-node|frontend|tests|docs|memory|test_reports|\.git|\.emergent)(?:/|$) - [R=404,L]
+RewriteRule ^(?:backend|backend-node|frontend/src|frontend/node_modules|frontend/\.git|tests|docs|memory|test_reports|\.git|\.emergent)(?:/|$) - [R=404,L]
