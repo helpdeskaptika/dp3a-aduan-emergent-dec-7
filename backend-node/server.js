@@ -202,13 +202,29 @@ app.use((err, req, res, next) => { console.error(err); res.status(err.status || 
 
 async function start() {
   await mongo.connect(); db = mongo.db(process.env.DB_NAME || "dp3a_dompu");
-  await db.collection("users").createIndex({ email: 1 }, { unique: true, sparse: true });
-  await db.collection("complaints").createIndex({ ticket_number: 1 }, { unique: true });
-  await db.collection("tracking_logs").createIndex({ ts: 1 }, { expireAfterSeconds: 2592000 });
-  await db.collection("submission_logs").createIndex({ ts: 1 }, { expireAfterSeconds: 2592000 });
+  await ensureSchema();
   const email = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase(); const password = String(process.env.ADMIN_PASSWORD || "");
   if (email && password && !(await db.collection("users").findOne({ email }))) await db.collection("users").insertOne({ user_id: id(), email, password_hash: await bcrypt.hash(password, 12), role: "superadmin", env: "local", created_at: now() });
   fs.mkdirSync(uploadRoot, { recursive: true });
   app.listen(PORT, "0.0.0.0", () => console.log(`DP3A Node backend listening on ${PORT}`));
+}
+
+async function ensureSchema() {
+  const names = ["status_checks", "users", "complaints", "news", "case_statistics", "site_content", "files", "audit_logs", "tracking_logs", "submission_logs"];
+  const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((x) => x.name));
+  for (const name of names) if (!existing.has(name)) await db.createCollection(name);
+  const indexes = {
+    status_checks: [[{ timestamp: -1 }, { name: "timestamp_desc" }]],
+    complaints: [[{ id: 1 }, { name: "id", unique: true }], [{ ticket_number: 1 }, { name: "ticket_number", unique: true }], [{ status: 1, created_at: -1 }, { name: "status_created" }], [{ category: 1, created_at: -1 }, { name: "category_created" }], [{ kecamatan: 1 }, { name: "kecamatan" }]],
+    news: [[{ id: 1 }, { name: "id", unique: true }], [{ slug: 1 }, { name: "slug", unique: true }], [{ category: 1, created_at: -1 }, { name: "category_created" }]],
+    case_statistics: [[{ id: 1 }, { name: "id", unique: true }], [{ year: 1 }, { name: "year", unique: true }]],
+    users: [[{ user_id: 1 }, { name: "user_id", unique: true }], [{ email: 1 }, { name: "email_unique", unique: true, sparse: true }]],
+    audit_logs: [[{ ts: -1 }, { name: "ts_desc" }]],
+    files: [[{ id: 1 }, { name: "id", unique: true }]],
+    site_content: [[{ key: 1 }, { name: "key", unique: true }]],
+    tracking_logs: [[{ ip: 1, ts: -1 }, { name: "ip_ts" }], [{ found: 1, ts: -1 }, { name: "found_ts" }], [{ ts: 1 }, { name: "ts_ttl", expireAfterSeconds: 2592000 }]],
+    submission_logs: [[{ ip: 1, ts: -1 }, { name: "ip_ts" }], [{ ts: 1 }, { name: "ts_ttl", expireAfterSeconds: 2592000 }]],
+  };
+  for (const [collection, specs] of Object.entries(indexes)) for (const [keys, options] of specs) await db.collection(collection).createIndex(keys, options);
 }
 start().catch((err) => { console.error("Failed to start backend", err); process.exit(1); });

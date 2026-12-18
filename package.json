@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "commonjs",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "seed:demo": "node backend-node/seed-demo.js"
   },
   "engines": {
     "node": ">=18"
