@@ -1,0 +1,9 @@
+# Safety net for Apache/Plesk. The Node app normally serves React and /api.
+Options -Indexes
+
+<FilesMatch "^(\.env|\.env\..*|package(-lock)?\.json|docker-compose\.yml|README\.md|.*\.log)$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(?:backend|backend-node|frontend|tests|docs|memory|test_reports|\.git|\.emergent)(?:/|$) - [R=404,L]
